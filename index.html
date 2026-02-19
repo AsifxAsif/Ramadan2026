@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ঢাকা রমজান ২০২৬ | নির্ভুল সময়সূচি</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Inter:wght@400;600;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #e0e5ec;
+            --dark: #a3b1c6;
+            --light: #ffffff;
+            --emerald: #065f46;
+            --today-bg: #d1fae5;
+        }
+
+        body {
+            background: var(--bg);
+            color: #2d3e50;
+            padding: clamp(8px, 2vw, 30px);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+        }
+
+        .skeu-card {
+            background: var(--bg);
+            border-radius: clamp(20px, 5vw, 40px);
+            box-shadow: 12px 12px 28px var(--dark), -12px -12px 28px var(--light);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(16px, 4vw, 40px);
+        }
+
+        .skeu-inset-well {
+            background: var(--bg);
+            border-radius: 28px;
+            box-shadow: inset 7px 7px 14px var(--dark), inset -7px -7px 14px var(--light);
+            padding: 1.5rem;
+        }
+
+        .skeu-row {
+            background: var(--bg);
+            border-radius: 10px;
+            box-shadow: 5px 5px 12px var(--dark), -5px -5px 12px var(--light);
+            margin-bottom: 14px;
+            padding: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .today-highlight {
+            background: #77d8b8 !important;
+            border: 2px solid var(--emerald);
+            box-shadow: inset 3px 3px 8px var(--dark), inset -3px -3px 8px var(--light);
+        }
+
+        .progress-bar {
+            background: var(--bg);
+            border-radius: 20px;
+            box-shadow: inset 4px 4px 8px var(--dark), inset -4px -4px 8px var(--light);
+            height: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #059669, #10b981);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .city-btn {
+            background: var(--bg);
+            border-radius: 40px;
+            box-shadow: 5px 5px 10px var(--dark), -5px -5px 10px var(--light);
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .city-btn.active {
+            box-shadow: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+            background: var(--emerald);
+            color: white;
+        }
+
+        .prayer-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: var(--bg);
+            box-shadow: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            display: inline-block;
+        }
+
+        .prayer-checkbox:checked {
+            background: var(--emerald);
+            box-shadow: 3px 3px 6px var(--dark), -3px -3px 6px var(--light);
+            position: relative;
+        }
+
+        .prayer-checkbox:checked::after {
+            content: "✓";
+            color: white;
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        .share-btn {
+            background: var(--bg);
+            border-radius: 40px;
+            box-shadow: 5px 5px 10px var(--dark), -5px -5px 10px var(--light);
+            padding: 12px 24px;
+            transition: 0.1s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Noto Sans Bengali', sans-serif;
+        }
+
+        .share-btn:active {
+            box-shadow: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+        }
+
+        .mosque-item {
+            background: var(--bg);
+            border-radius: 10px;
+            box-shadow: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .mosque-btn {
+            background: var(--bg);
+            border-radius: 20px;
+            box-shadow: 5px 5px 10px var(--dark), -5px -5px 10px var(--light);
+            padding: 6px 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .mosque-btn:active {
+            box-shadow: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+        }
+
+        .desktop-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: center;
+            text-align: center;
+        }
+
+        .mobile-grid-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 8px;
+            padding: 8px 4px;
+        }
+
+        .mobile-box {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 14px 4px;
+            text-align: center;
+            box-shadow: inset 2px 2px 5px var(--dark), inset -2px -2px 5px var(--light);
+        }
+
+        #countdown {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-family: 'Noto Sans Bengali', monospace;
+        }
+
+        .location-status {
+            font-size: 12px;
+            color: #065f46;
+            margin-top: 5px;
+            padding: 8px;
+            background: rgba(6, 95, 70, 0.1);
+            border-radius: 20px;
+        }
+
+        .distance-badge {
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: inset 2px 2px 4px var(--dark), inset -2px -2px 4px var(--light);
+            padding: 2px 8px;
+            font-size: 10px;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .nearby-badge {
+            background: #10b981;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 10px;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        .today-times {
+            background: var(--bg);
+            border-radius: 10px;
+            box-shadow: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+            padding: 10px;
+        }
+
+        .time-badge {
+            font-size: 12px;
+            color: #065f46;
+            margin-top: 4px;
+        }
+
+        .today-icon {
+            font-size: 16px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="skeu-card">
+        <!-- Header -->
+        <header class="text-center mb-5 relative">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 text-6xl">🌙</div>
+            <h1 class="text-5xl md:text-7xl font-black text-emerald-900 bangla mb-1 pt-12">রমজান করিম</h1>
+            <p class="text-emerald-700 font-bold uppercase tracking-widest text-xs bangla">ঢাকা • ১৪৪৭ হিজরি • ২০২৬</p>
+        </header>
+
+        <!-- Location Selector -->
+        <div class="flex flex-wrap justify-center gap-3 mb-6">
+            <div class="city-btn bangla active" data-city="dhaka">ঢাকা</div>
+            <div class="city-btn bangla" data-city="chittagong">চট্টগ্রাম</div>
+            <div class="city-btn bangla" data-city="sylhet">সিলেট</div>
+            <div class="city-btn bangla" data-city="rajshahi">রাজশাহী</div>
+            <div class="city-btn bangla" data-city="khulna">খুলনা</div>
+            <div class="city-btn bangla" data-city="barisal">বরিশাল</div>
+            <div class="city-btn bangla" data-city="rangpur">রংপুর</div>
+            <div class="city-btn bangla" data-city="mymensingh">ময়মনসিংহ</div>
+        </div>
+
+        <!-- Islamic Date & Progress -->
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div class="skeu-inset-well text-center">
+                <p class="bangla text-emerald-800 font-bold">আজকের তারিখ</p>
+                <p id="gregorian-date" class="text-xl bangla"></p>
+                <p id="hijri-date" class="text-lg text-emerald-600 bangla"></p>
+            </div>
+            <div class="skeu-inset-well">
+                <p class="bangla text-emerald-800 font-bold mb-2">রমজান অগ্রগতি</p>
+                <div class="progress-bar mb-2">
+                    <div id="ramadan-progress" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="progress-text" class="bangla text-sm"></p>
+                <p id="special-day" class="bangla text-sm text-orange-600 mt-1">শবে কদর: ১৬ মার্চ, ২৭ রমজান</p>
+            </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="skeu-inset-well text-center mb-6">
+            <h3 id="countdown-label" class="bangla font-bold text-emerald-800 mb-2 text-lg">পরবর্তী সেহরির সময় বাকি
+            </h3>
+            <div id="countdown" class="font-bold">--:--:--:--</div>
+            <p id="dhaka-time" class="mt-2 text-xl text-gray-500 font-semibold bangla"></p>
+        </div>
+
+        <!-- Today's Sehri & Iftar Times Display -->
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div class="skeu-inset-well text-center">
+                <h4 id="first-box-title" class="bangla font-bold text-emerald-800 mb-2">আজকের সেহরি শেষ</h4>
+                <p id="first-box-time" class="text-3xl font-bold text-emerald-700 bangla">--:-- --</p>
+                <p id="first-box-note" class="time-badge bangla"></p>
+            </div>
+            <div class="skeu-inset-well text-center">
+                <h4 id="second-box-title" class="bangla font-bold text-emerald-800 mb-2">আজকের ইফতার</h4>
+                <p id="second-box-time" class="text-3xl font-bold text-orange-600 bangla">--:-- --</p>
+                <p id="second-box-note" class="time-badge bangla"></p>
+            </div>
+        </div>
+
+        <!-- Dua Container -->
+        <div class="grid lg:grid-cols-2 gap-6 mb-6">
+            <!-- Sehri Dua -->
+            <div class="skeu-inset-well text-center flex flex-col justify-center">
+                <h4 class="text-emerald-900 font-black text-l uppercase mb-4 opacity-70 bangla">সেহরির দোয়া</h4>
+                <p class="arabic-text text-2xl md:text-3xl font-bold mb-4 text-gray-800 leading-loose">نَوَيْتُ أَنْ
+                    أَصُومَ غَدًا مِنْ شَهْرِ رَمَضَانَ الْمُبَارَكِ فَرْضًا لَكَ يَا اللَّهِ فَتَقَبَّلْ مِنِّي إِنَّكَ
+                    أَنْتَ السَّمِيعُ الْعَلِيمُ</p>
+                <p class="bangla text-gray-600 font-semibold mb-3">উচ্চারণ: নাওয়াইতু আন আছুমা গাদাম মিন শাহরি রমাজানাল
+                    মুবারাকি ফারদাল্লাকা ইয়া আল্লাহু ফাতাকাব্বাল মিন্নি ইন্নিকা আনতাস সামিউল আলিম</p>
+                <p class="text-emerald-700 font-semibold bangla">অর্থ: হে আল্লাহ! আমি আগামীকাল পবিত্র রমজানের রোজা রাখার
+                    নিয়ত করলাম। আপনি আমার নিয়ত কবুল করুন। নিশ্চয়ই আপনি সর্বশ্রোতা ও সর্বজ্ঞানী।</p>
+            </div>
+            <!-- Iftar Dua -->
+            <div class="skeu-inset-well text-center flex flex-col justify-center">
+                <h4 class="text-emerald-900 font-black text-l uppercase mb-4 opacity-70 bangla">ইফতারের দোয়া</h4>
+                <p class="arabic-text text-3xl md:text-4xl font-bold mb-4 text-gray-800">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى
+                    رِزْقِكَ أَفْطَرْتُ</p>
+                <p class="bangla text-gray-600 font-semibold mb-3">উচ্চারণ: আল্লাহুম্মা লাকা ছুমতু ওয়া আলা রিজকিকা
+                    আফতারতু</p>
+                <p class="text-emerald-700 font-semibold bangla">অর্থ: হে আল্লাহ! আমি তোমারই জন্য রোজা রেখেছি এবং তোমারই
+                    দেওয়া রিজিক দ্বারা ইফতার করছি।</p>
+            </div>
+        </div>
+
+        <!-- Prayer Tracker - FIXED: Now persists across reloads -->
+        <div class="skeu-inset-well mb-6">
+            <h4 class="bangla font-bold text-emerald-800 mb-3 text-center">আজকের নামাজ ট্র্যাকার</h4>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                <div class="text-center">
+                    <input type="checkbox" class="prayer-checkbox mb-2" data-prayer="fajr" id="prayer-fajr">
+                    <span class="bangla text-sm block">ফজর</span>
+                </div>
+                <div class="text-center">
+                    <input type="checkbox" class="prayer-checkbox mb-2" data-prayer="dhuhr" id="prayer-dhuhr">
+                    <span class="bangla text-sm block">যোহর</span>
+                </div>
+                <div class="text-center">
+                    <input type="checkbox" class="prayer-checkbox mb-2" data-prayer="asr" id="prayer-asr">
+                    <span class="bangla text-sm block">আসর</span>
+                </div>
+                <div class="text-center">
+                    <input type="checkbox" class="prayer-checkbox mb-2" data-prayer="maghrib" id="prayer-maghrib">
+                    <span class="bangla text-sm block">মাগরিব</span>
+                </div>
+                <div class="text-center">
+                    <input type="checkbox" class="prayer-checkbox mb-2" data-prayer="isha" id="prayer-isha">
+                    <span class="bangla text-sm block">ইশা</span>
+                </div>
+                <div class="text-center">
+                    <input type="checkbox" class="prayer-checkbox mb-2" data-prayer="taraweeh" id="prayer-taraweeh">
+                    <span class="bangla text-sm block">তারাবীহ</span>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p id="prayer-stats" class="bangla text-sm text-emerald-600">আজ ০টি নামাজ পড়েছেন</p>
+            </div>
+        </div>
+
+        <!-- Calendar Headers -->
+        <div class="hidden md:grid desktop-grid text-emerald-900 font-black text-l uppercase mb-3 px-2 bangla">
+            <div>রমজান</div>
+            <div>তারিখ</div>
+            <div>সেহরি শেষ</div>
+            <div class="text-orange-600">ইফতার</div>
+        </div>
+
+        <!-- Calendar Container - Today's date will be highlighted in light green -->
+        <div id="calendar-container" class="space-y-3 mb-6"></div>
+
+        <!-- Location-Based Mosque Finder -->
+        <div class="skeu-inset-well mb-6">
+            <h4 class="bangla font-bold text-emerald-800 mb-3">আপনার নিকটবর্তী মসজিদ (৫০০ মিটার)</h4>
+            <div id="location-status" class="location-status bangla text-center mb-2">
+                <i class="fas fa-spinner fa-spin"></i> আপনার অবস্থান চিহ্নিত করা হচ্ছে...
+            </div>
+            <div id="mosque-list" class="grid gap-3">
+                <!-- Only nearby mosques will be shown here -->
+            </div>
+            <button id="refresh-location" class="mosque-btn w-full mt-3 bangla" onclick="findNearbyMosques()">
+                <i class="fas fa-sync-alt"></i> পুনরায় অনুসন্ধান
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // ========== BANGLA NUMBER CONVERSION ==========
+            function toBanglaNumber(num) {
+                if (num === null || num === undefined || isNaN(num)) return '০';
+                const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+                return num.toString().replace(/\d/g, d => banglaDigits[parseInt(d)]);
+            }
+
+            function toEnglishNumber(banglaStr) {
+                const englishDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+                const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+                let result = banglaStr;
+                banglaDigits.forEach((bd, i) => {
+                    result = result.replace(new RegExp(bd, 'g'), englishDigits[i]);
+                });
+                return result;
+            }
+
+            function timeToBangla(timeStr) {
+                if (!timeStr) return '';
+                const parts = timeStr.split(' ');
+                if (parts.length !== 2) return timeStr;
+                const timePart = parts[0];
+                const ampm = parts[1];
+                const banglaTime = timePart.split(':').map(part => toBanglaNumber(part)).join(':');
+                return `${banglaTime} ${ampm}`;
+            }
+
+            // ========== ACCURATE TIMES FROM PDFs ==========
+            const cityData = {
+                dhaka: {
+                    name: 'ঢাকা',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:13 AM", i: "05:57 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:12 AM", i: "05:57 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:12 AM", i: "05:58 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:11 AM", i: "05:58 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:10 AM", i: "05:59 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:10 AM", i: "05:59 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:09 AM", i: "06:00 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "05:08 AM", i: "06:00 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "05:07 AM", i: "06:01 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "05:06 AM", i: "06:01 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "05:06 AM", i: "06:02 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "05:05 AM", i: "06:02 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "05:04 AM", i: "06:03 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "05:04 AM", i: "06:03 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "05:03 AM", i: "06:03 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "05:01 AM", i: "06:04 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "05:00 AM", i: "06:05 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "04:59 AM", i: "06:05 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "04:58 AM", i: "06:05 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "04:57 AM", i: "06:06 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:57 AM", i: "06:06 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:56 AM", i: "06:07 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:55 AM", i: "06:07 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:54 AM", i: "06:08 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:53 AM", i: "06:08 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:52 AM", i: "06:08 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:51 AM", i: "06:09 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:50 AM", i: "06:09 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:49 AM", i: "06:10 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:48 AM", i: "06:10 PM" }
+                    ]
+                },
+                chittagong: {
+                    name: 'চট্টগ্রাম',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:10 AM", i: "05:56 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:09 AM", i: "05:56 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:08 AM", i: "05:57 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:08 AM", i: "05:58 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:07 AM", i: "05:58 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:06 AM", i: "05:59 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:06 AM", i: "05:59 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "05:05 AM", i: "05:59 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "05:04 AM", i: "06:00 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "05:03 AM", i: "06:00 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "05:02 AM", i: "06:01 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "05:02 AM", i: "06:01 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "05:01 AM", i: "06:02 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "05:00 AM", i: "06:02 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "04:59 AM", i: "06:02 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "04:58 AM", i: "06:03 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "04:57 AM", i: "06:03 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "04:57 AM", i: "06:04 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "04:56 AM", i: "06:04 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "04:55 AM", i: "06:05 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:54 AM", i: "06:05 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:53 AM", i: "06:05 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:52 AM", i: "06:06 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:51 AM", i: "06:06 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:50 AM", i: "06:07 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:49 AM", i: "06:07 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:48 AM", i: "06:08 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:47 AM", i: "06:08 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:46 AM", i: "06:08 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:45 AM", i: "06:09 PM" }
+                    ]
+                },
+                sylhet: {
+                    name: 'সিলেট',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:04 AM", i: "05:50 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:04 AM", i: "05:51 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:03 AM", i: "05:52 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:02 AM", i: "05:52 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:02 AM", i: "05:53 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:01 AM", i: "05:53 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:00 AM", i: "05:54 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "04:59 AM", i: "05:54 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "04:58 AM", i: "05:55 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "04:57 AM", i: "05:55 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "04:57 AM", i: "05:56 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "04:56 AM", i: "05:56 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "04:55 AM", i: "05:57 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "04:54 AM", i: "05:57 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "04:53 AM", i: "05:58 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "04:52 AM", i: "05:58 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "04:51 AM", i: "05:59 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "04:50 AM", i: "05:59 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "04:49 AM", i: "06:00 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "04:48 AM", i: "06:00 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:47 AM", i: "06:01 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:46 AM", i: "06:01 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:45 AM", i: "06:02 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:44 AM", i: "06:02 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:43 AM", i: "06:03 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:42 AM", i: "06:03 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:41 AM", i: "06:03 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:40 AM", i: "06:04 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:39 AM", i: "06:04 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:38 AM", i: "06:05 PM" }
+                    ]
+                },
+                rajshahi: {
+                    name: 'রাজশাহী',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:15 AM", i: "06:00 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:14 AM", i: "06:01 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:13 AM", i: "06:01 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:13 AM", i: "06:02 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:12 AM", i: "06:02 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:11 AM", i: "06:03 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:11 AM", i: "06:04 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "05:10 AM", i: "06:04 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "05:09 AM", i: "06:05 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "05:08 AM", i: "06:05 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "05:07 AM", i: "06:06 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "05:06 AM", i: "06:06 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "05:06 AM", i: "06:07 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "05:05 AM", i: "06:07 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "05:04 AM", i: "06:08 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "05:03 AM", i: "06:08 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "05:02 AM", i: "06:09 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "05:01 AM", i: "06:09 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "05:00 AM", i: "06:09 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "04:59 AM", i: "06:10 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:58 AM", i: "06:10 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:57 AM", i: "06:11 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:56 AM", i: "06:11 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:55 AM", i: "06:12 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:54 AM", i: "06:12 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:53 AM", i: "06:13 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:52 AM", i: "06:13 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:51 AM", i: "06:14 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:50 AM", i: "06:14 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:49 AM", i: "06:15 PM" }
+                    ]
+                },
+                khulna: {
+                    name: 'খুলনা',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:15 AM", i: "06:02 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:14 AM", i: "06:02 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:13 AM", i: "06:03 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:13 AM", i: "06:03 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:12 AM", i: "06:04 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:11 AM", i: "06:04 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:11 AM", i: "06:05 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "05:10 AM", i: "06:05 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "05:09 AM", i: "06:06 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "05:08 AM", i: "06:06 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "05:08 AM", i: "06:07 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "05:07 AM", i: "06:07 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "05:06 AM", i: "06:08 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "05:05 AM", i: "06:08 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "05:04 AM", i: "06:08 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "05:03 AM", i: "06:09 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "05:02 AM", i: "06:09 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "05:01 AM", i: "06:10 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "05:00 AM", i: "06:10 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "04:59 AM", i: "06:11 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:58 AM", i: "06:11 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:57 AM", i: "06:12 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:56 AM", i: "06:12 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:55 AM", i: "06:13 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:54 AM", i: "06:13 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:53 AM", i: "06:14 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:52 AM", i: "06:14 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:51 AM", i: "06:15 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:50 AM", i: "06:15 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:49 AM", i: "06:16 PM" }
+                    ]
+                },
+                barisal: {
+                    name: 'বরিশাল',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:11 AM", i: "05:59 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:10 AM", i: "05:59 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:09 AM", i: "06:00 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:09 AM", i: "06:00 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:08 AM", i: "06:01 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:07 AM", i: "06:01 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:07 AM", i: "06:02 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "05:06 AM", i: "06:02 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "05:05 AM", i: "06:03 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "05:04 AM", i: "06:03 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "05:04 AM", i: "06:03 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "05:03 AM", i: "06:04 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "05:02 AM", i: "06:04 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "05:01 AM", i: "06:05 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "05:00 AM", i: "06:05 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "04:59 AM", i: "06:06 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "04:58 AM", i: "06:06 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "04:58 AM", i: "06:06 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "04:57 AM", i: "06:07 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "04:56 AM", i: "06:07 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:55 AM", i: "06:08 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:54 AM", i: "06:08 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:53 AM", i: "06:09 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:52 AM", i: "06:09 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:51 AM", i: "06:10 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:50 AM", i: "06:10 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:49 AM", i: "06:11 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:48 AM", i: "06:11 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:47 AM", i: "06:12 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:46 AM", i: "06:12 PM" }
+                    ]
+                },
+                rangpur: {
+                    name: 'রংপুর',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:17 AM", i: "06:00 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:16 AM", i: "06:01 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:15 AM", i: "06:02 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:14 AM", i: "06:02 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:14 AM", i: "06:03 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:13 AM", i: "06:03 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:12 AM", i: "06:04 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "05:11 AM", i: "06:04 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "05:10 AM", i: "06:05 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "05:09 AM", i: "06:06 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "05:08 AM", i: "06:06 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "05:08 AM", i: "06:07 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "05:07 AM", i: "06:07 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "05:06 AM", i: "06:08 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "05:05 AM", i: "06:08 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "05:04 AM", i: "06:09 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "05:03 AM", i: "06:09 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "05:02 AM", i: "06:10 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "05:01 AM", i: "06:10 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "05:00 AM", i: "06:11 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:59 AM", i: "06:11 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:58 AM", i: "06:12 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:57 AM", i: "06:12 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:56 AM", i: "06:13 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:55 AM", i: "06:13 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:54 AM", i: "06:14 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:53 AM", i: "06:14 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:52 AM", i: "06:15 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:50 AM", i: "06:15 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:49 AM", i: "06:16 PM" }
+                    ]
+                },
+                mymensingh: {
+                    name: 'ময়মনসিংহ',
+                    times: [
+                        { d: 1, dt: "১৯ ফেব, বৃহস্পতি", s: "05:11 AM", i: "05:57 PM" },
+                        { d: 2, dt: "২০ ফেব, শুক্র", s: "05:10 AM", i: "05:57 PM" },
+                        { d: 3, dt: "২১ ফেব, শনি", s: "05:10 AM", i: "05:58 PM" },
+                        { d: 4, dt: "২২ ফেব, রবি", s: "05:09 AM", i: "05:58 PM" },
+                        { d: 5, dt: "২৩ ফেব, সোম", s: "05:08 AM", i: "05:59 PM" },
+                        { d: 6, dt: "২৪ ফেব, মঙ্গল", s: "05:07 AM", i: "05:59 PM" },
+                        { d: 7, dt: "২৫ ফেব, বুধ", s: "05:07 AM", i: "06:00 PM" },
+                        { d: 8, dt: "২৬ ফেব, বৃহস্পতি", s: "05:06 AM", i: "06:01 PM" },
+                        { d: 9, dt: "২৭ ফেব, শুক্র", s: "05:05 AM", i: "06:01 PM" },
+                        { d: 10, dt: "২৮ ফেব, শনি", s: "05:04 AM", i: "06:02 PM" },
+                        { d: 11, dt: "০১ মার্চ, রবি", s: "05:03 AM", i: "06:02 PM" },
+                        { d: 12, dt: "০২ মার্চ, সোম", s: "05:02 AM", i: "06:03 PM" },
+                        { d: 13, dt: "০৩ মার্চ, মঙ্গল", s: "05:02 AM", i: "06:03 PM" },
+                        { d: 14, dt: "০৪ মার্চ, বুধ", s: "05:01 AM", i: "06:04 PM" },
+                        { d: 15, dt: "০৫ মার্চ, বৃহস্পতি", s: "05:00 AM", i: "06:04 PM" },
+                        { d: 16, dt: "০৬ মার্চ, শুক্র", s: "04:59 AM", i: "06:04 PM" },
+                        { d: 17, dt: "০৭ মার্চ, শনি", s: "04:58 AM", i: "06:05 PM" },
+                        { d: 18, dt: "০৮ মার্চ, রবি", s: "04:57 AM", i: "06:05 PM" },
+                        { d: 19, dt: "০৯ মার্চ, সোম", s: "04:56 AM", i: "06:06 PM" },
+                        { d: 20, dt: "১০ মার্চ, মঙ্গল", s: "04:55 AM", i: "06:06 PM" },
+                        { d: 21, dt: "১১ মার্চ, বুধ", s: "04:54 AM", i: "06:07 PM" },
+                        { d: 22, dt: "১২ মার্চ, বৃহস্পতি", s: "04:53 AM", i: "06:07 PM" },
+                        { d: 23, dt: "১৩ মার্চ, শুক্র", s: "04:52 AM", i: "06:08 PM" },
+                        { d: 24, dt: "১৪ মার্চ, শনি", s: "04:51 AM", i: "06:08 PM" },
+                        { d: 25, dt: "১৫ মার্চ, রবি", s: "04:50 AM", i: "06:09 PM" },
+                        { d: 26, dt: "১৬ মার্চ, সোম", s: "04:49 AM", i: "06:09 PM" },
+                        { d: 27, dt: "১৭ মার্চ, মঙ্গল", s: "04:48 AM", i: "06:10 PM" },
+                        { d: 28, dt: "১৮ মার্চ, বুধ", s: "04:47 AM", i: "06:10 PM" },
+                        { d: 29, dt: "১৯ মার্চ, বৃহস্পতি", s: "04:46 AM", i: "06:11 PM" },
+                        { d: 30, dt: "২০ মার্চ, শুক্র", s: "04:45 AM", i: "06:11 PM" }
+                    ]
+                }
+            };
+
+            // City name mapping for display
+            const cityNames = {
+                dhaka: 'ঢাকা',
+                chittagong: 'চট্টগ্রাম',
+                sylhet: 'সিলেট',
+                rajshahi: 'রাজশাহী',
+                khulna: 'খুলনা',
+                barisal: 'বরিশাল',
+                rangpur: 'রংপুর',
+                mymensingh: 'ময়মনসিংহ'
+            };
+
+            // ========== COMPREHENSIVE MOSQUE DATABASE ==========
+            const bangladeshMosques = [
+                // Dhaka Division - Detailed Local Mosques
+                { name: 'বায়তুল মোকাররম জাতীয় মসজিদ', area: 'পল্টন', city: 'ঢাকা', lat: 23.7292, lng: 90.4124, address: 'পল্টন, ঢাকা-১০০০' },
+                { name: 'স্টার মসজিদ', area: 'আর্মানি স্ট্রিট', city: 'ঢাকা', lat: 23.7356, lng: 90.3967, address: 'আর্মানি স্ট্রিট, কোতোয়ালী, ঢাকা' },
+                { name: 'চকবাজার শাহী মসজিদ', area: 'চকবাজার', city: 'ঢাকা', lat: 23.7183, lng: 90.4016, address: 'চকবাজার, ঢাকা-১১০০' },
+                { name: 'কাকরাইল মসজিদ', area: 'কাকরাইল', city: 'ঢাকা', lat: 23.7391, lng: 90.3979, address: 'কাকরাইল, ঢাকা-১০০০' },
+                { name: 'হোসেনী দালান', area: 'বকশীবাজার', city: 'ঢাকা', lat: 23.7246, lng: 90.3987, address: 'বকশীবাজার, ঢাকা-১২১২' },
+                { name: 'বাইতুল আমান মসজিদ', area: 'মগবাজার', city: 'ঢাকা', lat: 23.7535, lng: 90.3989, address: 'মগবাজার, ঢাকা-১২১৭' },
+                { name: 'মোহাম্মদপুর কেন্দ্রীয় মসজিদ', area: 'মোহাম্মদপুর', city: 'ঢাকা', lat: 23.7665, lng: 90.3568, address: 'মোহাম্মদপুর বাস স্ট্যান্ড, ঢাকা-১২০৭' },
+                { name: 'ধানমন্ডি শাহী মসজিদ', area: 'ধানমন্ডি', city: 'ঢাকা', lat: 23.7457, lng: 90.3741, address: 'রোড নং ৪, ধানমন্ডি, ঢাকা-১২০৯' },
+                { name: 'গুলশান সেন্ট্রাল মসজিদ', area: 'গুলশান', city: 'ঢাকা', lat: 23.7925, lng: 90.4163, address: 'গুলশান এভিনিউ, ঢাকা-১২১২' },
+                { name: 'উত্তরা কেন্দ্রীয় মসজিদ', area: 'উত্তরা', city: 'ঢাকা', lat: 23.8761, lng: 90.3799, address: 'সেক্টর ৪, উত্তরা, ঢাকা-১২৩০' },
+                { name: 'বনানী জামে মসজিদ', area: 'বনানী', city: 'ঢাকা', lat: 23.7932, lng: 90.4056, address: 'বনানী, ঢাকা-১২১৩' },
+                { name: 'বারিধারা জামে মসজিদ', area: 'বারিধারা', city: 'ঢাকা', lat: 23.8012, lng: 90.4221, address: 'বারিধারা ডিপ্লোমেটিক জোন, ঢাকা' },
+                { name: 'মিরপুর কেন্দ্রীয় মসজিদ', area: 'মিরপুর', city: 'ঢাকা', lat: 23.8065, lng: 90.3689, address: 'মিরপুর-১, ঢাকা-১২১৬' },
+                { name: 'ইস্টার্ন হাউজিং মসজিদ', area: 'মিরপুর', city: 'ঢাকা', lat: 23.8123, lng: 90.3721, address: 'মিরপুর-২, ঢাকা' },
+                { name: 'পল্লবী জামে মসজিদ', area: 'পল্লবী', city: 'ঢাকা', lat: 23.8204, lng: 90.3658, address: 'পল্লবী, মিরপুর, ঢাকা' },
+
+                // Chittagong Division
+                { name: 'চট্টগ্রাম কেন্দ্রীয় জামে মসজিদ', area: 'আন্দরকিল্লা', city: 'চট্টগ্রাম', lat: 22.3355, lng: 91.8328, address: 'আন্দরকিল্লা, চট্টগ্রাম' },
+                { name: 'বায়তুশ শরফ মসজিদ', area: 'হালিশহর', city: 'চট্টগ্রাম', lat: 22.3528, lng: 91.7706, address: 'হালিশহর, চট্টগ্রাম' },
+                { name: 'চন্দনপুরা শাহী মসজিদ', area: 'চন্দনপুরা', city: 'চট্টগ্রাম', lat: 22.3285, lng: 91.8253, address: 'চন্দনপুরা, চট্টগ্রাম' },
+                { name: 'কদম মোবারক মসজিদ', area: 'লালদিঘি', city: 'চট্টগ্রাম', lat: 22.3368, lng: 91.8361, address: 'লালদিঘি, চট্টগ্রাম' },
+                { name: 'ওয়ালী খান মসজিদ', area: 'চকবাজার', city: 'চট্টগ্রাম', lat: 22.3295, lng: 91.8234, address: 'চকবাজার, চট্টগ্রাম' },
+                { name: 'হামজার বাগ জামে মসজিদ', area: 'হামজার বাগ', city: 'চট্টগ্রাম', lat: 22.3412, lng: 91.8123, address: 'হামজার বাগ, চট্টগ্রাম' },
+
+                // Sylhet Division
+                { name: 'শাহজালাল দরগাহ মসজিদ', area: 'দরগাহ গেট', city: 'সিলেট', lat: 24.8983, lng: 91.8770, address: 'দরগাহ গেট, সিলেট' },
+                { name: 'সিলেট কেন্দ্রীয় জামে মসজিদ', area: 'বন্দর বাজার', city: 'সিলেট', lat: 24.8895, lng: 91.8708, address: 'বন্দর বাজার, সিলেট' },
+                { name: 'কাজীর বাজার জামে মসজিদ', area: 'কাজীর বাজার', city: 'সিলেট', lat: 24.9023, lng: 91.8657, address: 'কাজীর বাজার, সিলেট' },
+                { name: 'শাহী ঈদগাহ মসজিদ', area: 'সোবহানীঘাট', city: 'সিলেট', lat: 24.8865, lng: 91.8832, address: 'সোবহানীঘাট, সিলেট' },
+
+                // Rajshahi Division
+                { name: 'রাজশাহী কেন্দ্রীয় জামে মসজিদ', area: 'শাহ মখদুম', city: 'রাজশাহী', lat: 24.3745, lng: 88.6014, address: 'শাহ মখদুম, রাজশাহী' },
+                { name: 'তাহেরপুর জামে মসজিদ', area: 'তাহেরপুর', city: 'রাজশাহী', lat: 24.3923, lng: 88.5856, address: 'তাহেরপুর, রাজশাহী' },
+                { name: 'বড় কুঠি মসজিদ', area: 'শহর', city: 'রাজশাহী', lat: 24.3689, lng: 88.5967, address: 'শহর, রাজশাহী' },
+
+                // Khulna Division
+                { name: 'খুলনা কেন্দ্রীয় জামে মসজিদ', area: 'খান জাহান আলী', city: 'খুলনা', lat: 22.8182, lng: 89.5523, address: 'খান জাহান আলী রোড, খুলনা' },
+                { name: 'সাত গম্বুজ মসজিদ', area: 'বয়রা', city: 'খুলনা', lat: 22.8094, lng: 89.5412, address: 'বয়রা, খুলনা' },
+                { name: 'গল্লামারী জামে মসজিদ', area: 'গল্লামারী', city: 'খুলনা', lat: 22.8245, lng: 89.5342, address: 'গল্লামারী, খুলনা' },
+
+                // Barisal Division
+                { name: 'বরিশাল কেন্দ্রীয় জামে মসজিদ', area: 'সদর রোড', city: 'বরিশাল', lat: 22.7017, lng: 90.3695, address: 'সদর রোড, বরিশাল' },
+                { name: 'গিরদে বন্দর জামে মসজিদ', area: 'গিরদে বন্দর', city: 'বরিশাল', lat: 22.7123, lng: 90.3812, address: 'গিরদে বন্দর, বরিশাল' },
+                { name: 'আলেকান্দা জামে মসজিদ', area: 'আলেকান্দা', city: 'বরিশাল', lat: 22.6945, lng: 90.3721, address: 'আলেকান্দা, বরিশাল' },
+
+                // Rangpur Division
+                { name: 'রংপুর কেন্দ্রীয় জামে মসজিদ', area: 'লালবাগ', city: 'রংপুর', lat: 25.7432, lng: 89.2512, address: 'লালবাগ, রংপুর' },
+                { name: 'কেরামতিয়া মসজিদ', area: 'কেরামতিয়া', city: 'রংপুর', lat: 25.7567, lng: 89.2435, address: 'কেরামতিয়া, রংপুর' },
+                { name: 'তাজহাট জমিদার বাড়ি মসজিদ', area: 'তাজহাট', city: 'রংপুর', lat: 25.7389, lng: 89.2654, address: 'তাজহাট, রংপুর' },
+
+                // Mymensingh Division
+                { name: 'ময়মনসিংহ কেন্দ্রীয় জামে মসজিদ', area: 'মাছুয়া বাজার', city: 'ময়মনসিংহ', lat: 24.7471, lng: 90.4003, address: 'মাছুয়া বাজার, ময়মনসিংহ' },
+                { name: 'আলেকান্দা জামে মসজিদ', area: 'আলেকান্দা', city: 'ময়মনসিংহ', lat: 24.7562, lng: 90.3891, address: 'আলেকান্দা, ময়মনসিংহ' },
+                { name: 'মুক্তাগাছা জামে মসজিদ', area: 'মুক্তাগাছা', city: 'ময়মনসিংহ', lat: 24.7623, lng: 90.3765, address: 'মুক্তাগাছা, ময়মনসিংহ' },
+                { name: 'গৌরীপুর জামে মসজিদ', area: 'গৌরীপুর', city: 'ময়মনসিংহ', lat: 24.7345, lng: 90.4123, address: 'গৌরীপুর, ময়মনসিংহ' }
+            ];
+
+            // ========== DYNAMIC TIME DISPLAY BASED ON CURRENT TIME ==========
+            function updateTodayTimes() {
+                const activeCity = document.querySelector('.city-btn.active')?.dataset.city || 'dhaka';
+                const now = new Date();
+                const ramadanStart = new Date(2026, 1, 19);
+                ramadanStart.setHours(0, 0, 0, 0);
+
+                const dayIndex = Math.floor((now - ramadanStart) / (24 * 60 * 60 * 1000));
+
+                // Get today's and tomorrow's data
+                let todayData = null;
+                let tomorrowData = null;
+
+                if (dayIndex >= 0 && dayIndex < 30) {
+                    todayData = cityData[activeCity].times[dayIndex];
+                    if (dayIndex < 29) {
+                        tomorrowData = cityData[activeCity].times[dayIndex + 1];
+                    }
+                } else if (now < ramadanStart) {
+                    // Before Ramadan starts
+                    todayData = cityData[activeCity].times[0];
+                    tomorrowData = cityData[activeCity].times[1];
+                }
+
+                if (!todayData) {
+                    document.getElementById('first-box-time').innerText = '--:-- --';
+                    document.getElementById('second-box-time').innerText = '--:-- --';
+                    return;
+                }
+
+                // Parse today's Sehri and Iftar times
+                const todaySehriStr = todayData.s;
+                const todayIftarStr = todayData.i;
+
+                // Parse times to compare with current time
+                function parseTimeForComparison(timeStr, date) {
+                    const [time, modifier] = timeStr.split(' ');
+                    let [hours, minutes] = time.split(':').map(Number);
+                    if (modifier === 'PM' && hours !== 12) hours += 12;
+                    if (modifier === 'AM' && hours === 12) hours = 0;
+
+                    const dateTime = new Date(date);
+                    dateTime.setHours(hours, minutes, 0, 0);
+                    return dateTime;
+                }
+
+                const today = new Date(2026, 1, 19 + (dayIndex >= 0 ? dayIndex : 0));
+                const sehriTime = parseTimeForComparison(todaySehriStr, today);
+                const iftarTime = parseTimeForComparison(todayIftarStr, today);
+
+                // Get tomorrow's Sehri if available
+                let tomorrowSehriTime = null;
+                if (tomorrowData) {
+                    const tomorrow = new Date(2026, 1, 20 + (dayIndex >= 0 ? dayIndex : 0));
+                    tomorrowSehriTime = parseTimeForComparison(tomorrowData.s, tomorrow);
+                }
+
+                // Determine what to display based on current time
+                const firstBoxTitle = document.getElementById('first-box-title');
+                const secondBoxTitle = document.getElementById('second-box-title');
+                const firstBoxTime = document.getElementById('first-box-time');
+                const secondBoxTime = document.getElementById('second-box-time');
+                const firstBoxNote = document.getElementById('first-box-note');
+                const secondBoxNote = document.getElementById('second-box-note');
+
+                if (now < sehriTime) {
+                    // Before Sehri: Show today's Sehri and today's Iftar
+                    firstBoxTitle.innerText = 'আজকের সেহরি শেষ';
+                    secondBoxTitle.innerText = 'আজকের ইফতার';
+                    firstBoxTime.innerText = timeToBangla(todaySehriStr);
+                    secondBoxTime.innerText = timeToBangla(todayIftarStr);
+                    firstBoxNote.innerText = dayIndex < 0 ? '(প্রথম দিন)' : '';
+                    secondBoxNote.innerText = dayIndex < 0 ? '(প্রথম দিন)' : '';
+                }
+                else if (now >= sehriTime && now < iftarTime) {
+                    // Between Sehri and Iftar: Show today's Iftar and tomorrow's Sehri
+                    firstBoxTitle.innerText = 'আজকের ইফতার';
+                    secondBoxTitle.innerText = 'আগামীকালের সেহরি';
+                    firstBoxTime.innerText = timeToBangla(todayIftarStr);
+
+                    if (tomorrowSehriTime) {
+                        secondBoxTime.innerText = timeToBangla(tomorrowData.s);
+                        secondBoxNote.innerText = '';
+                    } else {
+                        secondBoxTime.innerText = '--:-- --';
+                        secondBoxNote.innerText = 'রমজান শেষ';
+                    }
+                    firstBoxNote.innerText = '';
+                    secondBoxNote.innerText = '';
+                }
+                else if (now >= iftarTime) {
+                    // After Iftar: Show tomorrow's Sehri and tomorrow's Iftar
+                    if (tomorrowData) {
+                        firstBoxTitle.innerText = 'আগামীকালের সেহরি';
+                        secondBoxTitle.innerText = 'আগামীকালের ইফতার';
+                        firstBoxTime.innerText = timeToBangla(tomorrowData.s);
+                        secondBoxTime.innerText = timeToBangla(tomorrowData.i);
+                        firstBoxNote.innerText = '';
+                        secondBoxNote.innerText = '';
+                    } else {
+                        // Last day of Ramadan
+                        firstBoxTitle.innerText = 'আজকের ইফতার';
+                        secondBoxTitle.innerText = 'রমজান শেষ';
+                        firstBoxTime.innerText = timeToBangla(todayIftarStr);
+                        secondBoxTime.innerText = '--:-- --';
+                        firstBoxNote.innerText = '(শেষ দিন)';
+                        secondBoxNote.innerText = 'ঈদ মোবারক';
+                    }
+                }
+            }
+
+            // ========== FIXED PRAYER TRACKER - NOW PERSISTS ACROSS RELOADS ==========
+            function initPrayerTracker() {
+                const now = new Date();
+
+                // Get today's date in YYYY-MM-DD format for consistent storage
+                const todayStr = now.toISOString().split('T')[0];
+
+                // Get the current day's Sehri time to determine if we should reset
+                const sehriEnd = getTodaySehri();
+
+                // Check if we're past today's Sehri time
+                // If we're past Sehri, we should use tomorrow's date for new checkboxes
+                let storageDate = todayStr;
+                if (now > sehriEnd) {
+                    // After Sehri, we're in the next day's period
+                    const tomorrow = new Date(now);
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    storageDate = tomorrow.toISOString().split('T')[0];
+                }
+
+                const checkboxes = document.querySelectorAll('.prayer-checkbox');
+                const savedState = localStorage.getItem(`prayer_${storageDate}`);
+
+                // Load saved state
+                if (savedState) {
+                    try {
+                        const states = JSON.parse(savedState);
+                        if (Array.isArray(states) && states.length === checkboxes.length) {
+                            checkboxes.forEach((cb, index) => {
+                                cb.checked = states[index] || false;
+                            });
+                        }
+                    } catch (e) {
+                        console.log('Error loading prayer state');
+                    }
+                } else {
+                    // No saved state for this date, ensure all checkboxes are unchecked
+                    checkboxes.forEach(cb => cb.checked = false);
+                }
+
+                updatePrayerStats();
+
+                // Add event listeners
+                checkboxes.forEach((cb, index) => {
+                    // Remove any existing listeners to prevent duplicates
+                    cb.removeEventListener('change', handleCheckboxChange);
+                    cb.addEventListener('change', handleCheckboxChange);
+                });
+
+                function handleCheckboxChange() {
+                    // Get current storage date again (in case day changed while page was open)
+                    const currentNow = new Date();
+                    const currentSehriEnd = getTodaySehri();
+                    let currentStorageDate = currentNow.toISOString().split('T')[0];
+
+                    if (currentNow > currentSehriEnd) {
+                        const tomorrow = new Date(currentNow);
+                        tomorrow.setDate(tomorrow.getDate() + 1);
+                        currentStorageDate = tomorrow.toISOString().split('T')[0];
+                    }
+
+                    if (this.checked) {
+                        // Save state
+                        const currentCheckboxes = document.querySelectorAll('.prayer-checkbox');
+                        const states = [];
+                        currentCheckboxes.forEach(c => states.push(c.checked));
+                        localStorage.setItem(`prayer_${currentStorageDate}`, JSON.stringify(states));
+                        updatePrayerStats();
+                    } else {
+                        // Prevent unchecking
+                        this.checked = true;
+                    }
+                }
+            }
+
+            function getTomorrowSehri() {
+                const activeCity = document.querySelector('.city-btn.active')?.dataset.city || 'dhaka';
+                const today = new Date();
+                const dayIndex = Math.floor((today - new Date(2026, 1, 19)) / (24 * 60 * 60 * 1000));
+
+                if (dayIndex >= 0 && dayIndex < 29) {
+                    const timeStr = cityData[activeCity].times[dayIndex + 1].s;
+                    const [time, modifier] = timeStr.split(' ');
+                    let [hours, minutes] = time.split(':').map(Number);
+                    if (modifier === 'PM' && hours !== 12) hours += 12;
+                    if (modifier === 'AM' && hours === 12) hours = 0;
+
+                    const tomorrow = new Date(2026, 1, 20 + dayIndex);
+                    tomorrow.setHours(hours, minutes, 0, 0);
+                    return tomorrow;
+                }
+                return null;
+            }
+
+            function updatePrayerStats() {
+                const checked = document.querySelectorAll('.prayer-checkbox:checked').length;
+                document.getElementById('prayer-stats').innerHTML = `আজ ${toBanglaNumber(checked)}টি নামাজ পড়েছেন`;
+            }
+
+            function getTodaySehri() {
+                const activeCity = document.querySelector('.city-btn.active')?.dataset.city || 'dhaka';
+                const today = new Date();
+                const dayIndex = Math.floor((today - new Date(2026, 1, 19)) / (24 * 60 * 60 * 1000));
+
+                if (dayIndex >= 0 && dayIndex < 30) {
+                    const timeStr = cityData[activeCity].times[dayIndex].s;
+                    const [time, modifier] = timeStr.split(' ');
+                    let [hours, minutes] = time.split(':').map(Number);
+                    if (modifier === 'PM' && hours !== 12) hours += 12;
+                    if (modifier === 'AM' && hours === 12) hours = 0;
+
+                    const sehriTime = new Date(2026, 1, 19 + dayIndex);
+                    sehriTime.setHours(hours, minutes, 0, 0);
+                    return sehriTime;
+                }
+                return new Date(2026, 1, 19, 5, 13, 0);
+            }
+
+            // ========== RENDER CALENDAR WITH TODAY HIGHLIGHTED ==========
+            function renderCalendar(city = 'dhaka') {
+                const container = document.getElementById('calendar-container');
+                container.innerHTML = '';
+
+                // Get today's date to compare
+                const today = new Date();
+                const todayDate = today.getDate();
+                const todayMonth = today.getMonth();
+                const todayYear = today.getFullYear();
+
+                // Create a map of Ramadan dates to actual dates
+                const ramadanStartDate = new Date(2026, 1, 19); // Feb 19, 2026
+
+                cityData[city].times.forEach((item, index) => {
+                    // Calculate the actual date for this Ramadan day
+                    const currentDate = new Date(ramadanStartDate);
+                    currentDate.setDate(ramadanStartDate.getDate() + index);
+
+                    // Check if this is today
+                    const isToday = currentDate.getDate() === todayDate &&
+                        currentDate.getMonth() === todayMonth &&
+                        currentDate.getFullYear() === todayYear;
+
+                    const row = document.createElement('div');
+                    row.className = `skeu-row ${isToday ? 'today-highlight' : ''}`;
+
+                    const desktopHTML = `
+                <div class="hidden md:grid desktop-grid w-full">
+                    <div class="font-black text-emerald-800 bangla">${toBanglaNumber(item.d)}</div>
+                    <div class="text-left font-bold text-gray-700 bangla">${item.dt}</div>
+                    <div class="font-black text-emerald-700 bangla">${timeToBangla(item.s)}</div>
+                    <div class="font-black text-orange-600 bangla">${timeToBangla(item.i)}</div>
+                </div>
+            `;
+
+                    const mobileHTML = `
+                <div class="md:hidden">
+                    <div class="flex justify-between items-center px-3 py-1">
+                        <span class="font-bold text-emerald-800 bangla">রমজান ${toBanglaNumber(item.d)}</span>
+                        <span class="text-gray-600 bangla">${item.dt}</span>
+                    </div>
+                    <div class="mobile-grid-wrapper">
+                        <div class="mobile-box"><span class="bangla block text-xs">সেহরি শেষ</span><span class="font-bold bangla">${timeToBangla(item.s)}</span></div>
+                        <div class="mobile-box"><span class="bangla block text-xs">ইফতার</span><span class="font-bold text-orange-600 bangla">${timeToBangla(item.i)}</span></div>
+                    </div>
+                </div>
+            `;
+
+                    row.innerHTML = desktopHTML + mobileHTML;
+                    container.appendChild(row);
+                });
+            }
+
+            // ========== FIXED COUNTDOWN WITH PROPER TIME PARSING ==========
+            function parseTimeString(timeStr) {
+                if (!timeStr) return null;
+
+                const parts = timeStr.split(' ');
+                if (parts.length !== 2) return null;
+
+                const timePart = parts[0];
+                const modifier = parts[1];
+
+                const timeParts = timePart.split(':');
+                if (timeParts.length !== 2) return null;
+
+                let hours = parseInt(timeParts[0]);
+                let minutes = parseInt(timeParts[1]);
+
+                if (isNaN(hours) || isNaN(minutes)) return null;
+
+                if (modifier === 'PM' && hours !== 12) hours += 12;
+                if (modifier === 'AM' && hours === 12) hours = 0;
+
+                return { hours, minutes };
+            }
+
+            function getNextEvent(city) {
+                const now = new Date();
+                const ramadanStart = new Date(2026, 1, 19);
+                ramadanStart.setHours(0, 0, 0, 0);
+
+                if (now < ramadanStart) {
+                    const firstSehriStr = cityData[city].times[0].s;
+                    const parsed = parseTimeString(firstSehriStr);
+                    if (!parsed) return null;
+
+                    const firstSehri = new Date(2026, 1, 19);
+                    firstSehri.setHours(parsed.hours, parsed.minutes, 0, 0);
+                    return {
+                        type: 'Sehri',
+                        time: firstSehri,
+                        label: 'প্রথম সেহরি শেষ',
+                        day: 1,
+                        city: city
+                    };
+                }
+
+                const ramadanEnd = new Date(2026, 2, 20, 23, 59, 59);
+                if (now > ramadanEnd) {
+                    return { type: 'over', label: 'রমজান শেষ', time: null };
+                }
+
+                const dayIndex = Math.floor((now - ramadanStart) / (24 * 60 * 60 * 1000));
+
+                if (dayIndex >= 0 && dayIndex < 30) {
+                    const currentDay = cityData[city].times[dayIndex];
+                    const nextDay = dayIndex < 29 ? cityData[city].times[dayIndex + 1] : null;
+
+                    const sehriParsed = parseTimeString(currentDay.s);
+                    const iftarParsed = parseTimeString(currentDay.i);
+
+                    if (!sehriParsed || !iftarParsed) return null;
+
+                    const currentDate = new Date(2026, 1, 19 + dayIndex);
+
+                    const sehriTime = new Date(currentDate);
+                    sehriTime.setHours(sehriParsed.hours, sehriParsed.minutes, 0, 0);
+
+                    const iftarTime = new Date(currentDate);
+                    iftarTime.setHours(iftarParsed.hours, iftarParsed.minutes, 0, 0);
+
+                    if (now < sehriTime) {
+                        return {
+                            type: 'Sehri',
+                            time: sehriTime,
+                            label: `রমজান ${currentDay.d} সেহরি শেষ`,
+                            day: currentDay.d,
+                            city: city
+                        };
+                    }
+
+                    if (now >= sehriTime && now < iftarTime) {
+                        return {
+                            type: 'Iftar',
+                            time: iftarTime,
+                            label: `রমজান ${currentDay.d} ইফতার`,
+                            day: currentDay.d,
+                            city: city
+                        };
+                    }
+
+                    if (now >= iftarTime && nextDay) {
+                        const nextSehriParsed = parseTimeString(nextDay.s);
+                        if (!nextSehriParsed) return null;
+
+                        const nextDate = new Date(2026, 1, 20 + dayIndex);
+                        const nextSehri = new Date(nextDate);
+                        nextSehri.setHours(nextSehriParsed.hours, nextSehriParsed.minutes, 0, 0);
+
+                        if (now < nextSehri) {
+                            return {
+                                type: 'Sehri',
+                                time: nextSehri,
+                                label: `রমজান ${nextDay.d} সেহরি শেষ`,
+                                day: nextDay.d,
+                                city: city
+                            };
+                        }
+                    }
+                }
+
+                return { type: 'over', label: 'রমজান শেষ', time: null };
+            }
+
+            function updateCountdown() {
+                const activeCity = document.querySelector('.city-btn.active')?.dataset.city || 'dhaka';
+                const now = new Date();
+                const event = getNextEvent(activeCity);
+
+                const countdownEl = document.getElementById('countdown');
+                const labelEl = document.getElementById('countdown-label');
+
+                if (!event || event.type === 'over' || !event.time) {
+                    labelEl.innerText = 'রমজান শেষ';
+                    countdownEl.innerText = 'রমাদান মোবারক';
+                    return;
+                }
+
+                const diff = event.time - now;
+
+                if (diff <= 0) {
+                    setTimeout(() => updateCountdown(), 100);
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                if (event.type === 'Sehri') {
+                    labelEl.innerText = `${cityNames[activeCity]} - রমজান ${toBanglaNumber(event.day)} : সেহরি শেষ হতে বাকি`;
+                } else {
+                    labelEl.innerText = `${cityNames[activeCity]} - রমজান ${toBanglaNumber(event.day)} : ইফতার সময় বাকি`;
+                }
+
+                countdownEl.innerText = `${toBanglaNumber(days)}:${toBanglaNumber(hours)}:${toBanglaNumber(minutes)}:${toBanglaNumber(seconds)}`;
+            }
+
+            // ========== DOWNLOAD SCHEDULE ==========
+            window.downloadSchedule = function () {
+                const activeCity = document.querySelector('.city-btn.active')?.dataset.city || 'dhaka';
+                let schedule = `${cityNames[activeCity]} - রমজান ২০২৬ সময়সূচি\n\n`;
+                schedule += `রমজান | তারিখ | সেহরি শেষ | ইফতার\n`;
+                schedule += `----------------------------------------\n`;
+
+                cityData[activeCity].times.forEach(item => {
+                    schedule += `${item.d}\t| ${item.dt}\t| ${item.s}\t| ${item.i}\n`;
+                });
+
+                const blob = new Blob([schedule], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ramadan_2026_${activeCity}.txt`;
+                a.click();
+                alert(`📥 ${cityNames[activeCity]} - সময়সূচি ডাউনলোড শুরু হয়েছে!`);
+            };
+
+            // ========== 500m RADIUS MOSQUE FINDER ==========
+            function findNearbyMosques() {
+                const statusEl = document.getElementById('location-status');
+                const mosqueList = document.getElementById('mosque-list');
+
+                statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> আপনার অবস্থান চিহ্নিত করা হচ্ছে...';
+                mosqueList.innerHTML = '';
+
+                if (!navigator.geolocation) {
+                    statusEl.innerHTML = '⚠️ আপনার ব্রাউজার জিওলোকেশন সমর্থন করে না। অবস্থান চিহ্নিত করতে পারছি না।';
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(
+                    function (position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+
+                        statusEl.innerHTML = `📍 আপনার অবস্থান: অক্ষাংশ ${lat.toFixed(4)}, দ্রাঘিমা ${lng.toFixed(4)} - ৫০০ মিটারের মধ্যে মসজিদ খোঁজা হচ্ছে...`;
+
+                        function getDistance(lat1, lon1, lat2, lon2) {
+                            const R = 6371;
+                            const dLat = (lat2 - lat1) * Math.PI / 180;
+                            const dLon = (lon2 - lon1) * Math.PI / 180;
+                            const a =
+                                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                            return R * c;
+                        }
+
+                        const mosquesWithDistance = bangladeshMosques.map(m => ({
+                            ...m,
+                            distance: getDistance(lat, lng, m.lat, m.lng)
+                        }))
+                            .filter(m => m.distance <= 0.5)
+                            .sort((a, b) => a.distance - b.distance);
+
+                        if (mosquesWithDistance.length > 0) {
+                            statusEl.innerHTML = `📍 আপনার অবস্থান থেকে ${mosquesWithDistance.length}টি মসজিদ পাওয়া গেছে (৫০০ মিটারের মধ্যে)`;
+                            displayMosques(mosquesWithDistance);
+                        } else {
+                            const within1km = bangladeshMosques.map(m => ({
+                                ...m,
+                                distance: getDistance(lat, lng, m.lat, m.lng)
+                            }))
+                                .filter(m => m.distance <= 1.0)
+                                .sort((a, b) => a.distance - b.distance);
+
+                            if (within1km.length > 0) {
+                                statusEl.innerHTML = `📍 ৫০০ মিটারের মধ্যে কোনো মসজিদ পাওয়া যায়নি। ১ কিলোমিটারের মধ্যে ${within1km.length}টি মসজিদ দেখানো হচ্ছে।`;
+                                displayMosques(within1km);
+                            } else {
+                                statusEl.innerHTML = `📍 আপনার এলাকায় (১ কিমির মধ্যে) কোনো মসজিদের তথ্য নেই।`;
+                            }
+                        }
+                    },
+                    function (error) {
+                        let errorMsg = 'অবস্থান পাওয়া যায়নি';
+                        switch (error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMsg = '📍 অবস্থান অনুমতি দেওয়া হয়নি';
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMsg = '📍 অবস্থান তথ্য উপলব্ধ নয়';
+                                break;
+                            case error.TIMEOUT:
+                                errorMsg = '📍 অবস্থান চিহ্নিত করার সময় শেষ';
+                                break;
+                        }
+                        statusEl.innerHTML = `⚠️ ${errorMsg}`;
+                    }
+                );
+            }
+
+            function displayMosques(mosques) {
+                const mosqueList = document.getElementById('mosque-list');
+                mosqueList.innerHTML = '';
+
+                if (mosques.length === 0) {
+                    mosqueList.innerHTML = '<div class="text-center bangla p-4">কোনো মসজিদের তথ্য পাওয়া যায়নি</div>';
+                    return;
+                }
+
+                mosques.slice(0, 5).forEach(mosque => {
+                    const div = document.createElement('div');
+                    div.className = 'mosque-item';
+
+                    let distanceDisplay = '';
+                    if (mosque.distance) {
+                        const distanceInMeters = mosque.distance * 1000;
+                        if (distanceInMeters < 1000) {
+                            distanceDisplay = `${Math.round(distanceInMeters)} মিটার`;
+                        } else {
+                            distanceDisplay = `${mosque.distance.toFixed(2)} কিমি`;
+                        }
+                    }
+
+                    div.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <span class="font-bold bangla text-sm">${mosque.name}</span>
+                        ${mosque.distance && mosque.distance <= 0.5 ? '<span class="nearby-badge bangla">নিকটবর্তী</span>' : ''}
+                        <p class="text-xs bangla text-gray-600 mt-1">${mosque.address}</p>
+                        <div class="flex items-center gap-2 mt-1 flex-wrap">
+                            <span class="distance-badge bangla">
+                                <i class="fas fa-map-marker-alt text-emerald-600 text-xs"></i> 
+                                ${mosque.area}, ${mosque.city}
+                            </span>
+                            ${mosque.distance ? `
+                                <span class="distance-badge bangla">
+                                    <i class="fas fa-road text-orange-600 text-xs"></i> 
+                                    ${distanceDisplay}
+                                </span>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <button class="mosque-btn bangla ml-2" onclick="window.open('https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mosque.name + ' ' + mosque.address)}', '_blank')">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </button>
+                </div>
+            `;
+                    mosqueList.appendChild(div);
+                });
+            }
+
+            // ========== UPDATE ISLAMIC DATE ==========
+            function updateIslamicDate() {
+                const now = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('gregorian-date').innerText = now.toLocaleDateString('bn-BD', options);
+
+                const ramadanStart = new Date(2026, 1, 19);
+                if (now < ramadanStart) {
+                    document.getElementById('hijri-date').innerHTML = '২৯ শাবান ১৪৪৭ হিজরি';
+                } else if (now > new Date(2026, 2, 20)) {
+                    document.getElementById('hijri-date').innerHTML = '১ শাওয়াল ১৪৪৭ হিজরি';
+                } else {
+                    const daysPassed = Math.floor((now - ramadanStart) / (1000 * 60 * 60 * 24)) + 1;
+                    document.getElementById('hijri-date').innerHTML = `${toBanglaNumber(daysPassed)} রমজান ১৪৪৭ হিজরি`;
+                }
+            }
+
+            // ========== UPDATE PROGRESS ==========
+            function updateProgress() {
+                const now = new Date();
+                const ramadanStart = new Date(2026, 1, 19);
+                const ramadanEnd = new Date(2026, 2, 20);
+
+                if (now < ramadanStart) {
+                    const daysLeft = Math.ceil((ramadanStart - now) / (1000 * 60 * 60 * 24));
+                    document.getElementById('progress-text').innerHTML = `রমজান শুরু হতে বাকি ${toBanglaNumber(daysLeft)} দিন`;
+                    document.getElementById('ramadan-progress').style.width = '0%';
+                } else if (now > ramadanEnd) {
+                    document.getElementById('progress-text').innerHTML = 'রমজান শেষ হয়েছে';
+                    document.getElementById('ramadan-progress').style.width = '100%';
+                } else {
+                    const daysPassed = Math.floor((now - ramadanStart) / (1000 * 60 * 60 * 24)) + 1;
+                    const totalDays = 30;
+                    const progress = (daysPassed / totalDays) * 100;
+                    document.getElementById('progress-text').innerHTML = `রমজান ${toBanglaNumber(daysPassed)}/${toBanglaNumber(totalDays)} দিন`;
+                    document.getElementById('ramadan-progress').style.width = progress + '%';
+                }
+            }
+
+            // ========== CITY SELECTOR ==========
+            function initCitySelector() {
+                const cityBtns = document.querySelectorAll('.city-btn');
+                cityBtns.forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        cityBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        const city = this.dataset.city;
+                        renderCalendar(city);
+                        updateCountdown();
+                        updateTodayTimes();
+                    });
+                });
+            }
+
+            // ========== INITIALIZE ==========
+            renderCalendar();
+            updateIslamicDate();
+            updateProgress();
+            updateTodayTimes();
+            initPrayerTracker();
+            initCitySelector();
+
+            setTimeout(() => {
+                findNearbyMosques();
+            }, 500);
+
+            setInterval(() => {
+                updateCountdown();
+                updateTodayTimes();
+                document.getElementById('dhaka-time').innerHTML = `ঢাকা সময়: ${new Date().toLocaleTimeString('bn-BD', { hour12: true })}`;
+            }, 1000);
+
+            setInterval(() => {
+                updateIslamicDate();
+                updateProgress();
+                // Re-render calendar at midnight to update today's highlight
+                const now = new Date();
+                if (now.getHours() === 0 && now.getMinutes() === 0) {
+                    const activeCity = document.querySelector('.city-btn.active')?.dataset.city || 'dhaka';
+                    renderCalendar(activeCity);
+                }
+            }, 60000);
+
+            document.getElementById('refresh-location').addEventListener('click', function () {
+                findNearbyMosques();
+            });
+        })();
+    </script>
+
+    <style>
+        .bangla,
+        .bangla-title,
+        .bangla-text,
+        .mobile-box span,
+        .mobile-date-header span,
+        .desktop-grid div,
+        .skeu-row div,
+        p,
+        h1,
+        h3,
+        h4,
+        .skeu-inset-well p,
+        #countdown,
+        #dhaka-time,
+        .city-btn,
+        .share-btn,
+        .mosque-btn {
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+        }
+
+        .city-btn.active {
+            background: #065f46;
+            color: white;
+        }
+
+        .prayer-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: var(--bg);
+            box-shadow: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            display: inline-block;
+        }
+
+        .prayer-checkbox:checked {
+            background: #065f46;
+            box-shadow: 3px 3px 6px var(--dark), -3px -3px 6px var(--light);
+            position: relative;
+        }
+
+        .prayer-checkbox:checked::after {
+            content: "✓";
+            color: white;
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        .location-status {
+            font-size: 12px;
+            color: #065f46;
+            margin-top: 5px;
+            padding: 8px;
+            background: rgba(6, 95, 70, 0.1);
+            border-radius: 20px;
+        }
+
+        .distance-badge {
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: inset 2px 2px 4px var(--dark), inset -2px -2px 4px var(--light);
+            padding: 2px 8px;
+            font-size: 10px;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .nearby-badge {
+            background: #10b981;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 10px;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        .time-badge {
+            font-size: 12px;
+            color: #065f46;
+            margin-top: 4px;
+            min-height: 20px;
+        }
+
+        .today-highlight {
+            background: #77d8b8 !important;
+            border: 2px solid var(--emerald);
+            box-shadow: inset 3px 3px 8px var(--dark), inset -3px -3px 8px var(--light);
+        }
+    </style>
+</body>
+
+</html>
